@@ -1,0 +1,103 @@
+pizza
+pepperoni pizza
+margherita pizza
+bulgogi
+bibimbap
+kimchi stew
+kimchi fried rice
+ramen
+tonkatsu
+udon
+soba
+sushi
+salmon sushi
+tuna sushi
+hamburger
+cheeseburger
+bacon burger
+pasta
+carbonara
+alfredo pasta
+tomato pasta
+lasagna
+risotto
+paella
+taco
+burrito
+quesadilla
+fried chicken
+roast chicken
+steak
+pork chop
+fried rice
+chicken fried rice
+shrimp fried rice
+jajangmyeon
+jjamppong
+mapo tofu
+sweet and sour pork
+pho
+pad thai
+thai curry
+spring rolls
+dumplings
+gyoza
+takoyaki
+okonomiyaki
+tteokbokki
+kimbap
+sundae
+fish cake
+ramyeon
+omelette
+scrambled eggs
+egg sandwich
+club sandwich
+grilled cheese
+hot dog
+nachos
+shawarma
+falafel
+hummus
+pita sandwich
+curry rice
+butter chicken
+naan
+biryani
+chicken tikka
+beef stew
+clam chowder
+tomato soup
+pumpkin soup
+lobster roll
+crab cake
+fish and chips
+sashimi
+tempura
+yakitori
+teriyaki chicken
+donburi
+katsu curry
+poke bowl
+acai bowl
+salad
+caesar salad
+greek salad
+caprese salad
+fried noodles
+lo mein
+chow mein
+dim sum
+bao bun
+mochi
+cheesecake
+chocolate cake
+pancakes
+waffles
+french toast
+ice cream
+gelato
+brownie
+donut
+croissant
+bagel

@@ -1,0 +1,38 @@
+name: Menu_Application_Test_v3
+description: "My First Project - Menu Application"
+publish_to: 'none' # private package
+
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.11.1
+
+dependencies:
+  flutter:
+    sdk: flutter
+  cupertino_icons: ^1.0.8
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  cached_network_image: ^3.3.1
+  flutter_launcher_icons: ^0.12.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/images/
+    - assets/data/foods.json
+
+flutter_icons:
+  android: true
+  ios: true
+  image_path: "assets/images/Menu_App_icon.png"
+
+flutter_native_splash:
+  color: "#F8F7F4"
+  image: "assets/images/Menu_App_icon.png"
+  android: true
+  ios: true
+  fill: true
