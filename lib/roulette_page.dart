@@ -43,17 +43,14 @@ class _RoulettePageState extends State<RoulettePage>
   }
 
   void _addItem() {
+    // 포커스 해제 전에 텍스트 먼저 저장 (한글 IME 조합 완료 보장)
     final text = _inputController.text.trim();
     if (text.isEmpty) return;
+    _inputController.clear();
     FocusScope.of(context).unfocus();
-    Future.delayed(const Duration(milliseconds: 80), () {
-      final finalText = _inputController.text.trim();
-      if (finalText.isEmpty) return;
-      setState(() {
-        _items.add(finalText);
-        _result = null;
-      });
-      _inputController.clear();
+    setState(() {
+      _items.add(text);
+      _result = null;
     });
   }
 
@@ -99,8 +96,12 @@ class _RoulettePageState extends State<RoulettePage>
 
   void _onSpinEnd() {
     final sliceAngle = 2 * math.pi / _items.length;
-    final normalizedAngle = (_currentAngle + math.pi / 2) % (2 * math.pi);
-    final index = (_items.length - (normalizedAngle / sliceAngle).floor()) % _items.length;
+    // 포인터는 12시 방향(-π/2), 룰렛은 -π/2 기준으로 시작
+    // 현재 각도를 0~2π로 정규화
+    final normalizedAngle = _currentAngle % (2 * math.pi);
+    // 포인터(12시)가 가리키는 조각 인덱스 계산
+    final pointerAngle = ((-normalizedAngle) % (2 * math.pi) + 2 * math.pi) % (2 * math.pi);
+    final index = (pointerAngle / sliceAngle).floor() % _items.length;
 
     setState(() {
       _isSpinning = false;
@@ -330,25 +331,33 @@ class _RoulettePageState extends State<RoulettePage>
                           ),
                         ],
                       )
-                    : Stack(
-                        alignment: Alignment.center,
-                        children: [
-                          CustomPaint(
-                            size: const Size(300, 300),
-                            painter: _RoulettePainter(
-                              items: _items,
-                              angle: _currentAngle,
-                              palette: _palette,
-                            ),
-                          ),
-                          Positioned(
-                            top: 0,
-                            child: CustomPaint(
-                              size: const Size(300, 300),
-                              painter: _PointerPainter(),
-                            ),
-                          ),
-                        ],
+                    : LayoutBuilder(
+                        builder: (context, constraints) {
+                          final size = math.min(
+                            constraints.maxWidth,
+                            constraints.maxHeight,
+                          ).clamp(0.0, 320.0);
+                          return Stack(
+                            alignment: Alignment.center,
+                            children: [
+                              CustomPaint(
+                                size: Size(size, size),
+                                painter: _RoulettePainter(
+                                  items: _items,
+                                  angle: _currentAngle,
+                                  palette: _palette,
+                                ),
+                              ),
+                              Positioned(
+                                top: 0,
+                                child: CustomPaint(
+                                  size: Size(size, size),
+                                  painter: _PointerPainter(),
+                                ),
+                              ),
+                            ],
+                          );
+                        },
                       ),
               ),
             ),
